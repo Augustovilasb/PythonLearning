@@ -50,11 +50,15 @@ if len(code_discount) == 7 and code_discount.__contains__("-"):
 if valid_discount:
     print("Loyalty card recognised, you got 10% off.")
     discount_value = total_final_price_with_vat * DISCOUNT
+elif code_discount != "":
+    print("Loyalty card not recognised, you got 0% off.")
+    discount_value = 0
 else:
     discount_value = 0
 
 price_discount_total = total_final_price_with_vat - discount_value
 
+print("")
 print("-" * 10 + "COFFEE RECEIPT" + "-" * 10)
 print(f"{numbers_coffees} x Coffees: €{coffee_final_price_with_vat:.2f}")
 print(f"{numbers_sandwichs} x Sandwiches: €{sandwich_final_price_with_vat:.2f}")
@@ -70,13 +74,15 @@ print(f"TOTAL: €{price_discount_total:.2f}")
 final_payment_vat = price_discount_total / (VAT + 1)
 final_vat = price_discount_total - final_payment_vat
 
-print(f"excl. VAT €{final_payment_vat:.2f} / VAT € {final_vat:.2f}")
+print(f"excl. VAT €{final_payment_vat:.2f} / VAT €{final_vat:.2f}")
 print(f"Cash: €{cash_payment:.2f}")
 
 if cash_payment >= price_discount_total:
     change = cash_payment - price_discount_total
     print(f"Change: €{change:.2f}")
 else:
+    money_left = price_discount_total - cash_payment
     print("Not enough money!")
+    print(f"Money missing: €{money_left:.2f}")
 
 print("-" * 10 + "COFFEE RECEIPT" + "-" * 10)
