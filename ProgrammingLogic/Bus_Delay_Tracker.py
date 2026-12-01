@@ -43,42 +43,60 @@ while not user_choose == "5":
 
             elif remove == "2":
                 print(delays)
-                # FIX: int() because an index has to be a number
                 specific_delay = int(input("Which one would u like to remove?"))
                 print(f"Removing the delay {specific_delay}...")
-                # FIX: closed the ( and -1 because the list starts at 0
                 delays.remove(delays[specific_delay - 1])
 
             elif remove == "3":
                 print(delays)
                 print("Removing...")
-                # FIX: clear() empties the whole list
                 delays.clear()
                 print("Empty list...")
                 print(delays)
 
-            # FIX: ask again at the end, otherwise this loop never stops
             remove = input("Choose which one would u like to remove: ")
 
     elif user_choose == "3":
         print("Showing the delays...")
 
-        # FIX: header outside the for, so it shows only once
         print("")
         print(f"{'Bus':<12}{'Delay':<6}")
         print("-"*30)
 
         for row in delays:
-            # FIX: row[0] and row[1] instead of delays[0] and delays[1]
             print(f"{row[0]:<12}{row[1]:<6}")
         print("")
 
     elif user_choose == "4":
-        minutes = []
 
-        for row in delays:
-            minutes.append(row[1])
-        print(minutes)
+        if len(delays) == 0:
+            print("No delays recorded.")
 
-    # FIX: removed the loose "choose = input(...)" line that was here
+        else:
+            minutes = []
+            total = 0
+            above = 0
+
+            for row in delays:
+                minutes.append(row[1])
+                total += row[1]
+
+            avg = total / len(minutes)
+
+            for minute in minutes:
+                if minute > avg:
+                    above += 1
+
+            print("")
+            print(f"Average delay: {avg:.2f} min")
+            print(f"Longest delay: {max(minutes)} min")
+            print(f"Shortest delay: {min(minutes)} min")
+            print(f"Above average: {above}")
+            print("")
+
+    else:
+        print("Invalid option.")
+
     user_choose = input("Please, pick an option between 1 and 5: ")
+
+print("Goodbye!")
